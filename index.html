@@ -35,7 +35,6 @@
   <!-- UI Container para los controles -->
   <div class="uiContainer">
     <button id="moveBtn">Mover</button>
-    <button id="makeMoveBtn" style="display: none;">Realizar movimiento</button>
     <button id="attackBtn">Atacar</button>
     <button id="inventoryBtn">Equipamiento</button>
   </div>
@@ -61,8 +60,16 @@
   <!-- Botón flotante para pasar turno -->
   <button id="endTurnBtn" class="floating-btn">Pasar turno</button>
 
-  <div class="uiContainer turnInfo">
-    <span>Hello</span>
+  <!-- Indicador de turno -->
+  <div id="turnPanel" aria-live="polite">
+    <div class="tp-head"><span id="tpRound">Ronda 1</span><span id="tpSide" class="tp-side">Jugador</span></div>
+    <div class="tp-actor">Turno de <b id="tpActor">…</b></div>
+    <div class="tp-res">
+      <div><span class="tp-label">Movimiento</span><span id="tpMove"></span></div>
+      <div><span class="tp-label">Acción</span><span id="tpAction"></span></div>
+    </div>
+    <div id="tpMsg" class="tp-msg"></div>
+    <ol id="tpOrder" class="tp-order"></ol>
   </div>
 
   <!-- Importar archivo JS -->

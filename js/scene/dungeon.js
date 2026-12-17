@@ -30,10 +30,13 @@ class Dungeon {
     constructor(data, initialPos) {
         this.floor = new THREE.Group();
         this.initialPos = initialPos;
+        this.data = data;
+        this.cells = data.map(() => []);
 
         for (let i = 0; i < data.length; i++) {
             for (let j = 0; j < data[i].length; j++) {
                 const cell = this.createCell(i, j);
+                this.cells[i][j] = cell;
 
                 const cellData = data[i][j];
 
@@ -112,6 +115,7 @@ class Dungeon {
 
         cell.name = `cell`;
         cell.cellPos = [i, j];
+        cell.userData.baseMaterial = cell.material;
 
         // Posicionar cada celda
         const xPos = (j * offset);

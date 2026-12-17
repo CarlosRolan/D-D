@@ -134,3 +134,40 @@ button:hover {
 #monsterCard .mc-label { display: block; font-size: 10px; text-transform: uppercase; opacity: 0.75; }
 #monsterCard .mc-stats b { font-size: 18px; }
 #monsterCard .mc-desc { margin: 0; font-size: 13px; font-style: italic; line-height: 1.4; opacity: 0.9; }
+
+/* ===== Indicador de turno ===== */
+#turnPanel {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 340px;
+  max-width: 90vw;
+  padding: 10px 16px 12px;
+  background: linear-gradient(160deg, #2b3a2e 0%, #1a221c 100%);
+  border: 2px solid #b8964f;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  color: #efe6cf;
+  font-family: Georgia, "Times New Roman", serif;
+  z-index: 20;
+}
+#turnPanel.machine { border-color: #b8574f; background: linear-gradient(160deg, #3a2b2b 0%, #221a1a 100%); }
+#turnPanel .tp-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.85; }
+#turnPanel .tp-side { padding: 2px 8px; border-radius: 10px; background: #3e6b45; font-size: 11px; }
+#turnPanel.machine .tp-side { background: #8a3b33; }
+#turnPanel .tp-actor { font-size: 20px; margin: 4px 0 8px; text-align: center; }
+#turnPanel .tp-actor b { color: #e8c87a; }
+#turnPanel .tp-res { display: flex; justify-content: space-around; gap: 16px; font-size: 13px; }
+#turnPanel .tp-label { display: block; font-size: 10px; text-transform: uppercase; opacity: 0.7; text-align: center; }
+#turnPanel .pip { display: inline-block; width: 9px; height: 9px; margin: 0 1px; border-radius: 50%; border: 1px solid #e8c87a; }
+#turnPanel .pip.full { background: #e8c87a; }
+#turnPanel .tp-msg { margin-top: 8px; font-size: 13px; font-style: italic; text-align: center; min-height: 1.2em; }
+#turnPanel .tp-order { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; font-size: 11px; }
+#turnPanel .tp-order li { padding: 2px 6px; border-radius: 4px; border: 1px solid #6e5c34; }
+#turnPanel .tp-order li.monster { border-color: #8a3b33; }
+#turnPanel .tp-order li.active { background: #e8c87a; color: #1a221c; font-weight: bold; }
+#turnPanel .tp-order li.done { opacity: 0.4; }
+
+button:disabled { background-color: #555; cursor: not-allowed; opacity: 0.6; }
+button.on { background-color: #2f7fd1; }

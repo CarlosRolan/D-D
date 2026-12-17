@@ -1,34 +1,20 @@
 import * as THREE from 'three';
 import { renderer, scene } from './scene.js';
 import { camera } from './camera.js';
-import { heroDefault, cDefault } from '../utils/materials.js';  // Materiales originales
 import { showMonsterCard, hideMonsterCard } from './monsterCard.js';
 
-//===================UI========================
-const moveBtn = document.getElementById("moveBtn");
-const makeMoveBtn = document.getElementById("makeMoveBtn");  // Asume que tienes este botón en el HTML
-const attackBtn = document.getElementById("attackBtn");
-const inventoryBtn = document.getElementById("inventoryBtn");
-
-let moveActionEnabled = false;
-let attackActionEnabled = false;
-
-//=============================================
-
-let selectedMesh = null;
-let selectedCellToMove = null;
 const raycaster = new THREE.Raycaster();
-const clock = new THREE.Clock();
-let animationInProgress = false;  // Bandera para controlar la animación
-let moveSpeed = 0.1;  // Velocidad de movimiento (ajusta según necesidad)
+let game = null;
 
-// Variables de animación
-let startPosition, targetPosition, animationStartTime;
+function setGame(g) {
+    game = g;
+}
 
-// Función para manejar el clic del ratón
+// Clic sobre el tablero: monstruo → tarjeta, casilla → mover, héroe → panel
 function onMouseDown(event) {
     // Ignorar clics sobre la interfaz (botones, tarjeta, paneles)
     if (event.target !== renderer.domElement) return;
+    if (event.button !== 0) return;
 
     const coords = new THREE.Vector2(
         (event.clientX / renderer.domElement.clientWidth) * 2 - 1,
@@ -37,123 +23,31 @@ function onMouseDown(event) {
 
     raycaster.setFromCamera(coords, camera);
     const intersections = raycaster.intersectObjects(scene.children, true);
+    if (intersections.length === 0) return;
 
-    if (intersections.length > 0) {
-        const intersection = intersections[0];
+    const selectedMesh = intersections[0].object;
 
-
-        /* Restaurar el color original del objeto previamente seleccionado
-        if (selectedMesh != null && selectedMesh !== intersection.object) {
-            restoreOriginalColor(selectedMesh);  // Restaurar color del objeto anterior
-        }*/
-
-        // Guardar el nuevo objeto seleccionado
-        selectedMesh = intersection.object;
-
-        const monster = selectedMesh.userData.monster;
-        if (monster) {
-            showMonsterCard(monster);
-            return;
-        }
-        hideMonsterCard();
-
-        showInfoPanel(selectedMesh);
-
-        switch (selectedMesh.name) {
-            case "hero":
-                console.log("Hero clicked");
-                break;
-            case "cell":
-                if (moveActionEnabled) {
-                    selectedCellToMove = selectedMesh;
-                }
-                break;
-            case "wall":
-                break;
-            default:
-                console.log("Clicked object without a name");
-                break;
-        }
-
-        //darkenObject(selectedMesh);
+    const monster = selectedMesh.userData.monster;
+    if (monster) {
+        showMonsterCard(monster);
+        return;
     }
-}
+    hideMonsterCard();
 
-// Función para mover el héroe al mesh de la casilla clicada
-function moveHeroToCell(cell) {
-    const targetPos = cell.position.clone();  // Obtener la posición objetivo
-    targetPos.y += 1;  // Elevar el héroe para que no quede dentro del suelo
-
-    if (!animationInProgress) {
-        moveHeroTo(targetPos);  // Mover el héroe
-    }
-}
-
-// Función para iniciar el movimiento del héroe
-function moveHeroTo(targetPos) {
-    startPosition = hero.position.clone();  // Posición inicial del héroe
-    targetPosition = targetPos.clone();     // Posición objetivo
-    animationStartTime = clock.getElapsedTime();  // Tiempo de inicio de la animación
-    animationInProgress = true;  // Activar la animación
-    requestAnimationFrame(animate);  // Continuar animando
-}
-
-// Función para oscurecer el objeto seleccionado
-function darkenObject(object) {
-    const material = object.material.clone();  // Clonar el material para no afectar al material global
-    material.color.multiplyScalar(0.6);  // Oscurecer el color un 40%
-    object.material = material;  // Asignar el nuevo material
-}
-
-// Función para restaurar el color original del objeto seleccionado
-function restoreOriginalColor(object) {
-
-    switch (object.name) {
-        case "hero":
-            object.material = heroDefault;
-            break;
-        case "cell":
-            object.material = cDefault;
-            break;
-        case "monster":
-            break;
-        default:
-            object.material = cDefault;
-            break;
-    }
-}
-
-// Función para animar el movimiento del héroe
-function animate() {
-    if (animationInProgress) {
-        const elapsedTime = clock.getElapsedTime() - animationStartTime;
-        const duration = 1.0;  // Duración de la animación en segundos
-        const bounceHeight = 0.5;  // Altura del rebote
-
-        // Usar una curva de interpolación suave (ease out)
-        const t = Math.min(elapsedTime / duration, 1);  // Progreso normalizado (0 a 1)
-        const bounce = Math.sin(t * Math.PI);  // Aplicar un "rebote" usando seno
-
-        // Interpolación lineal entre la posición inicial y la final
-        hero.position.lerpVectors(startPosition, targetPosition, t);
-        hero.position.y = 1 + bounce * bounceHeight;  // Añadir el rebote en el eje Y
-
-        // Finalizar la animación cuando esté completa
-        if (t >= 1) {
-            animationInProgress = false;
-            hero.position.y = 1;  // Asegurarse de que la posición final en Y sea la correcta
-        }
+    if (selectedMesh.name === 'cell' && game) {
+        game.onCellClicked(selectedMesh.cellPos);
+        return;
     }
 
-    renderer.render(scene, camera);  // Renderizar la escena
-    requestAnimationFrame(animate);  // Continuar animando
+    const hero = selectedMesh.userData.hero;
+    if (hero) showInfoPanel(hero);
 }
 
-function showInfoPanel(mesh) {
-    console.log(mesh);
-    let infoPanel = document.getElementById("infoPanel");
-    infoPanel.querySelector("h3").textContent = `${mesh.name || "No name"}`;
-    infoPanel.classList.toggle("hidden");
-
+function showInfoPanel(hero) {
+    const infoPanel = document.getElementById('infoPanel');
+    infoPanel.querySelector('h3').textContent = hero.name;
+    infoPanel.querySelector('p').textContent = hero.description;
+    infoPanel.classList.toggle('hidden');
 }
-export { onMouseDown };
+
+export { onMouseDown, setGame };

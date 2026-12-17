@@ -69,4 +69,13 @@ function animate() {
     renderer.render(scene, camera);
 }
 
-export { animate, scene, renderer }
+const heroes = [mage, ranger, rouge, cleric];
+const monsterList = [goblin0, goblin1];
+
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+export { animate, scene, renderer, dungeon1, heroes, monsterList, cameraControls }

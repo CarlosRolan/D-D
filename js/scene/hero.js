@@ -22,6 +22,11 @@ class Hero extends Miniature {
         this.armor = armor;
         this.inventory = new Array(inventory).fill(null);
         this.hasTurn = false;
+        this.isHero = true;
+        // Cada parte del modelo sabe a qué héroe pertenece (para el clic)
+        mesh.traverse((child) => {
+            Object.defineProperty(child.userData, 'hero', { value: this, enumerable: false });
+        });
     }
 }
 
