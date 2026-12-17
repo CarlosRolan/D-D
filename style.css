@@ -88,3 +88,49 @@ button:hover {
   opacity: 1;
   visibility: visible;
 }
+/* ===== Tarjeta de monstruo ===== */
+#monsterCard {
+  position: fixed;
+  top: 50%;
+  right: 40px;
+  transform: translateY(-50%);
+  width: 260px;
+  padding: 14px 16px 16px;
+  background: linear-gradient(160deg, #2b3a2e 0%, #1a221c 100%);
+  border: 3px solid #b8964f;
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px #1a221c, 0 12px 30px rgba(0, 0, 0, 0.6);
+  color: #efe6cf;
+  font-family: Georgia, "Times New Roman", serif;
+  z-index: 1001;
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+}
+#monsterCard.hidden { transform: translateY(-46%); }
+#monsterCard .mc-close {
+  position: absolute; top: 6px; right: 8px;
+  background: none; color: #b8964f; font-size: 22px; line-height: 1;
+  padding: 2px 6px; margin: 0;
+}
+#monsterCard .mc-close:hover { color: #efe6cf; background: none; }
+#monsterCard .mc-name {
+  margin: 0 0 10px; text-align: center; letter-spacing: 2px;
+  text-transform: uppercase; color: #e8c87a; font-size: 20px;
+}
+#monsterCard .mc-frame {
+  height: 170px; border: 2px solid #b8964f; border-radius: 6px;
+  background: radial-gradient(circle at 50% 40%, #4f5d45 0%, #20281f 75%);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+#monsterCard .mc-portrait { height: 100%; }
+#monsterCard .mc-stats {
+  list-style: none; padding: 0; margin: 12px 0 8px;
+  display: flex; justify-content: space-between; gap: 6px;
+}
+#monsterCard .mc-stats li {
+  flex: 1; text-align: center; background: rgba(0, 0, 0, 0.35);
+  border: 1px solid #6e5c34; border-radius: 6px; padding: 6px 2px;
+}
+#monsterCard .mc-icon { display: block; font-size: 18px; color: #e8c87a; }
+#monsterCard .mc-label { display: block; font-size: 10px; text-transform: uppercase; opacity: 0.75; }
+#monsterCard .mc-stats b { font-size: 18px; }
+#monsterCard .mc-desc { margin: 0; font-size: 13px; font-style: italic; line-height: 1.4; opacity: 0.9; }

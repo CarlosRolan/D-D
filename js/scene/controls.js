@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { renderer, scene } from './scene.js';
 import { camera } from './camera.js';
 import { heroDefault, cDefault } from '../utils/materials.js';  // Materiales originales
+import { showMonsterCard, hideMonsterCard } from './monsterCard.js';
 
 //===================UI========================
 const moveBtn = document.getElementById("moveBtn");
@@ -26,6 +27,9 @@ let startPosition, targetPosition, animationStartTime;
 
 // Función para manejar el clic del ratón
 function onMouseDown(event) {
+    // Ignorar clics sobre la interfaz (botones, tarjeta, paneles)
+    if (event.target !== renderer.domElement) return;
+
     const coords = new THREE.Vector2(
         (event.clientX / renderer.domElement.clientWidth) * 2 - 1,
         -((event.clientY / renderer.domElement.clientHeight) * 2 - 1),
@@ -45,6 +49,13 @@ function onMouseDown(event) {
 
         // Guardar el nuevo objeto seleccionado
         selectedMesh = intersection.object;
+
+        const monster = selectedMesh.userData.monster;
+        if (monster) {
+            showMonsterCard(monster);
+            return;
+        }
+        hideMonsterCard();
 
         showInfoPanel(selectedMesh);
 

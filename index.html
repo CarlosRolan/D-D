@@ -45,6 +45,19 @@
     <p>Este es un panel flotante que puedes mostrar u ocultar.</p>
   </div>
 
+  <!-- Tarjeta de monstruo (se muestra al hacer clic en un monstruo) -->
+  <div id="monsterCard" class="hidden" role="dialog" aria-label="Tarjeta de monstruo">
+    <button class="mc-close" aria-label="Cerrar">×</button>
+    <h3 class="mc-name"></h3>
+    <div class="mc-frame"><img class="mc-portrait" alt=""></div>
+    <ul class="mc-stats">
+      <li title="Ataque"><span class="mc-icon">⚔</span><span class="mc-label">Ataque</span><b data-stat="attack"></b></li>
+      <li title="Vida"><span class="mc-icon">♥</span><span class="mc-label">Vida</span><b data-stat="hp"></b></li>
+      <li title="Movimiento"><span class="mc-icon">➤</span><span class="mc-label">Movimiento</span><b data-stat="movement"></b></li>
+    </ul>
+    <p class="mc-desc"></p>
+  </div>
+
   <!-- Botón flotante para pasar turno -->
   <button id="endTurnBtn" class="floating-btn">Pasar turno</button>
 
